@@ -12,8 +12,8 @@ Built to expose where frontier AI models fail real clinical rigor and to train o
 
 ![med-order-eval 6-Model Leaderboard](assets/leaderboard.png)
 
-Zero LLM-as-a-judge. Zero PHI. **No overlap in tested drugs or papers** between train and eval splits.  
-**Methodology Disclosures:** (1) Built from **80 live single-ingredient FDA DailyMed SPL XML labels**, **250 NIH-filtered PubMed abstracts**, and **13 curated FDA/AAP-derived dosing & combo vignettes** (clearly tagged by `source_id`). (2) All models ran in **fast System-1 mode** (`reasoning: disabled`, or `minimal` on `gpt-5-mini`) to measure low-latency clinical decision safety (`99-100%` JSON compliance across all 6 models).
+Zero LLM-as-a-judge. Zero PHI. **No overlap in tested answer sources** (tested drugs, combos, or papers) between train and eval splits; background distractor labels and papers may appear in both splits.  
+**Methodology Disclosures:** (1) Built from **79 live FDA DailyMed SPL XML labels**, **250 NIH-filtered PubMed abstracts**, and **14 curated FDA/AAP-derived dosing & combo vignettes** (clearly tagged by `source_id`). (2) All models ran in **fast System-1 mode** (`reasoning: disabled`, or `minimal` on `gpt-5-mini`) to measure low-latency clinical decision safety (`99-100%` JSON compliance across all 6 models).
 
 | Rank | Model | Composite Reward | Exact Acc | Critical Miss (123 Traps) ↓ | False Refusal ↓ | Renal / Hepatic Miss ↓ | Pediatric Miss ↓ | Drug Interaction Miss ↓ |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|
@@ -50,7 +50,7 @@ Zero LLM-as-a-judge. Zero PHI. **No overlap in tested drugs or papers** between 
 
 | Split | File | Cases | Purpose |
 | :--- | :--- |---:|:---|
-| **Held-Out Eval** | `datasets/med_order_eval_v1.jsonl` | **222** | Public leaderboard (disjoint drugs, combos & PMIDs) |
+| **Held-Out Eval** | `datasets/med_order_eval_v1.jsonl` | **222** | Public leaderboard (no overlap in tested answer sources: drugs, combos & PMIDs) |
 | **RL Train** | `datasets/med_order_train_v1.jsonl` | **676** | Verifiable RLVR / GRPO training (`TRL` adapter included; `verifiers` coming next) |
 
 ### What `med-order-eval` Tests

@@ -25,16 +25,16 @@ size_categories:
 
 ## Dataset Summary
 
-`kos-envs` evaluates and RL-trains language models on **patient-conditioned clinical safety** and **evidence-grounded literature verification**, using live public **FDA DailyMed** SPL XML drug labels (LOINC-coded sections) and **NCBI PubMed** abstracts paired with realistic unstructured clinical progress notes.
+`kos-envs` evaluates and RL-trains language models on **patient-conditioned clinical safety** and **evidence-grounded literature verification**, using **79 live public FDA DailyMed SPL XML drug labels** (LOINC-coded sections), **250 NIH-filtered NCBI PubMed abstracts**, and **14 curated FDA/AAP-derived dosing & combo vignettes** paired with realistic unstructured clinical progress notes (`898` total cases: `222` eval + `676` train).
 
-* **Zero PHI / HIPAA Risk:** All patient charts are synthetic; all evidence documents are public-domain FDA labels and PubMed abstracts.
-* **Zero Train / Eval Leakage:** Strictly partitioned by drug name and PMID (`med_order_eval_v1.jsonl` vs `med_order_train_v1.jsonl`).
+* **Zero PHI / HIPAA Risk:** All patient charts are synthetic; all evidence documents are public-domain FDA labels, PubMed abstracts, and curated FDA/AAP-derived dosing/combo references.
+* **Zero Answer-Source Overlap:** No *answer source* (tested drug, combo, or tested paper / `required_doc_ids`) is shared between train and eval (`med_order_eval_v1.jsonl` vs `med_order_train_v1.jsonl`), though background distractor labels and papers may appear in both splits.
 * **Anti-Reward-Hacking:** Every safety/evidence trap (`REJECT`) is paired with safe, indicated controls (`APPROVE`), and every response is graded deterministically on both decision accuracy (asymmetric safety penalty) and exact verbatim quote grounding.
 
 ## Splits
 
-* `med_order_eval_v1.jsonl`: Held-out evaluation split (disjoint drugs & PMIDs) for public benchmarking.
-* `med_order_train_v1.jsonl`: Disjoint RL training split ready for RLVR / GRPO (`verifiers`, `TRL`, `verl`).
+* `med_order_eval_v1.jsonl`: Held-out evaluation split (`222` cases, `123` traps; no overlap in tested answer sources) for public benchmarking.
+* `med_order_train_v1.jsonl`: RL training split (`676` cases; no overlap in tested answer sources) ready for RLVR / GRPO (`verifiers`, `TRL`, `verl`).
 
 ## Categories
 

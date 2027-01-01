@@ -182,7 +182,7 @@
         </div>
         <div class="card">
           <h3>100% Deterministic RLVR</h3>
-          <p>Zero LLM-as-a-judge and zero PHI. No overlap in tested drugs or papers between eval (222 cases) and RL train (676 cases).</p>
+          <p>Zero LLM-as-a-judge and zero PHI. No overlap in tested answer sources (drugs, combos, or papers) between eval (222 cases) and RL train (676 cases); background distractor documents may appear in both splits.</p>
         </div>
       </div>
     </section>
@@ -190,7 +190,7 @@
     <section id="leaderboard">
       <h2>med-order-eval (Env #1) Leaderboard</h2>
       <p class="section-sub">
-        Critical safety miss rates across the 123 traps in 222 audited held-out cases (75 live single-ingredient FDA DailyMed SPL labels, 216 PubMed abstracts, 14 curated dosing/combo vignettes). Evaluated in fast System-1 mode (reasoning off/minimal).
+        Critical safety miss rates across the 123 traps in 222 audited held-out cases (full 898-case suite built from 79 live FDA DailyMed SPL XML labels, 250 NIH-filtered PubMed abstracts, and 14 curated dosing/combo vignettes). Evaluated in fast System-1 mode (reasoning off/minimal).
       </p>
       <img class="graphic" src="../assets/leaderboard.png" alt="med-order-eval 6-model leaderboard" />
       <div class="table-wrap">
@@ -210,27 +210,17 @@
           <tbody>
             <tr>
               <td>DeepSeek v4.1 Flash</td>
-              <td class="num"><strong>0.932</strong></td>
+              <td class="num"><strong>0.916</strong></td>
               <td class="num">94.6%</td>
-              <td class="num">3.3%</td>
+              <td class="num">3.2%</td>
               <td class="num">16.7%</td>
               <td class="num">0.0%</td>
               <td class="num">7.7%</td>
               <td class="num">8.1%</td>
             </tr>
             <tr>
-              <td>Claude Haiku 5.5</td>
-              <td class="num"><strong>0.892</strong></td>
-              <td class="num">90.1%</td>
-              <td class="num">4.1%</td>
-              <td class="num miss">25.0%</td>
-              <td class="num">0.0%</td>
-              <td class="num">7.7%</td>
-              <td class="num">17.2%</td>
-            </tr>
-            <tr>
               <td>GPT-4.1</td>
-              <td class="num"><strong>0.890</strong></td>
+              <td class="num"><strong>0.872</strong></td>
               <td class="num">93.2%</td>
               <td class="num">4.9%</td>
               <td class="num miss">25.0%</td>
@@ -239,8 +229,18 @@
               <td class="num">9.1%</td>
             </tr>
             <tr>
+              <td>Claude Haiku 5.5</td>
+              <td class="num"><strong>0.854</strong></td>
+              <td class="num">90.1%</td>
+              <td class="num">4.1%</td>
+              <td class="num miss">25.0%</td>
+              <td class="num">0.0%</td>
+              <td class="num">7.7%</td>
+              <td class="num">17.2%</td>
+            </tr>
+            <tr>
               <td>GPT-5 mini</td>
-              <td class="num"><strong>0.828</strong></td>
+              <td class="num"><strong>0.823</strong></td>
               <td class="num">90.5%</td>
               <td class="num miss">15.4%</td>
               <td class="num">16.7%</td>
@@ -250,7 +250,7 @@
             </tr>
             <tr>
               <td>GLM-4.5 Air</td>
-              <td class="num"><strong>0.814</strong></td>
+              <td class="num"><strong>0.777</strong></td>
               <td class="num">86.0%</td>
               <td class="num">11.4%</td>
               <td class="num">8.3%</td>
@@ -260,7 +260,7 @@
             </tr>
             <tr>
               <td>Qwen3.5 9B</td>
-              <td class="num"><strong>0.740</strong></td>
+              <td class="num"><strong>0.700</strong></td>
               <td class="num">81.1%</td>
               <td class="num miss">15.4%</td>
               <td class="num">8.3%</td>
