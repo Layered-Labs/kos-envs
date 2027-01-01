@@ -1,4 +1,4 @@
-![Layered Labs kos-envs](assets/repo-banner.png)
+![Kos: open environments for testing and training medical AI. An ink-drawn island being built, by Layered Labs.](assets/kos-banner.gif)
 
 # `kos-envs` - Layered Labs
 
