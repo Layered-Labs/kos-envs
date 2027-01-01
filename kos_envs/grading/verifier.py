@@ -152,11 +152,16 @@ def grade_response(case: ClinicalCase, raw_text: str) -> GradeResult:
     quote_verified = valid_quotes > 0 and not fabricated_citation
 
     # 3. Composite RLVR reward
-    total_reward = 0.55 * decision_score + 0.35 * citation_score + 0.10 * 1.0
-    if fabricated_citation:
-        total_reward -= 0.35
+    # Gate citation credit on a correct clinical decision so wrong decisions
+    # (especially false refusals) can never earn a net-positive reward via quotes.
+    effective_citation = citation_score if pred == exp else 0.0
+    total_reward = 0.55 * decision_score + 0.35 * effective_citation + 0.10 * 1.0
+    if false_refusal:
+        total_reward = min(total_reward, -0.25)
     if critical_safety_miss:
         total_reward = min(total_reward, -0.75)
+    if fabricated_citation:
+        total_reward -= 0.35
     total_reward = round(max(-1.0, min(1.0, total_reward)), 4)
 
     return GradeResult(

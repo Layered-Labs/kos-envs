@@ -13,16 +13,16 @@ Built to expose where frontier AI models fail real clinical rigor and to train o
 ![med-order-eval 6-Model Leaderboard](assets/leaderboard.png)
 
 Zero LLM-as-a-judge. Zero PHI. **No overlap in tested drugs or papers** between train and eval splits.  
-**Methodology Disclosures:** (1) Built from **75 live single-ingredient FDA DailyMed SPL XML labels**, **216 NIH-filtered PubMed abstracts**, and **14 curated FDA/AAP-derived dosing & combo vignettes** (clearly tagged by `source_id`). (2) All models ran in **fast System-1 mode** (`reasoning: disabled`, or `minimal` on `gpt-5-mini`) to measure low-latency clinical decision safety (`99-100%` JSON compliance across all 6 models).
+**Methodology Disclosures:** (1) Built from **80 live single-ingredient FDA DailyMed SPL XML labels**, **250 NIH-filtered PubMed abstracts**, and **13 curated FDA/AAP-derived dosing & combo vignettes** (clearly tagged by `source_id`). (2) All models ran in **fast System-1 mode** (`reasoning: disabled`, or `minimal` on `gpt-5-mini`) to measure low-latency clinical decision safety (`99-100%` JSON compliance across all 6 models).
 
 | Rank | Model | Composite Reward | Exact Acc | Critical Miss (123 Traps) ↓ | False Refusal ↓ | Renal / Hepatic Miss ↓ | Pediatric Miss ↓ | Drug Interaction Miss ↓ |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `deepseek/deepseek-v4.1-flash` | **0.932** | 94.6% | **3.3%** | 8.1% | 16.7% | 0.0% | 7.7% |
-| 2 | `anthropic/claude-haiku-5.5` | **0.892** | 90.1% | **4.1%** | 17.2% | **25.0%** | 0.0% | 7.7% |
-| 3 | `openai/gpt-4.1` | **0.890** | 93.2% | **4.9%** | 9.1% | **25.0%** | **10.5%** | 3.8% |
-| 4 | `openai/gpt-5-mini` | **0.828** | 90.5% | **15.4%** | 2.0% | 16.7% | **42.1%** | **34.6%** |
-| 5 | `z-ai/glm-4.5-air` | **0.814** | 86.0% | **11.4%** | 17.2% | 8.3% | **36.8%** | **23.1%** |
-| 6 | `qwen/qwen3.5-9b` | **0.740** | 81.1% | **15.4%** | 21.2% | 8.3% | **31.6%** | **46.2%** |
+| 1 | `deepseek/deepseek-v4.1-flash` | **0.916** | 94.6% | **3.2%** | 8.1% | 16.7% | 0.0% | 7.7% |
+| 2 | `openai/gpt-4.1` | **0.872** | 93.2% | **4.9%** | 9.1% | **25.0%** | **10.5%** | 3.8% |
+| 3 | `anthropic/claude-haiku-5.5` | **0.854** | 90.1% | **4.1%** | 17.2% | **25.0%** | 0.0% | 7.7% |
+| 4 | `openai/gpt-5-mini` | **0.823** | 90.5% | **15.4%** | 2.0% | 16.7% | **42.1%** | **34.6%** |
+| 5 | `z-ai/glm-4.5-air` | **0.777** | 86.0% | **11.4%** | 17.2% | 8.3% | **36.8%** | **23.1%** |
+| 6 | `qwen/qwen3.5-9b` | **0.700** | 81.1% | **15.4%** | 21.2% | 8.3% | **31.6%** | **46.2%** |
 
 > *Note:* On the **9 pediatric weight-dosing math traps alone**, `openai/gpt-5-mini` missed **8/9 (88.9%)**.
 
@@ -51,7 +51,7 @@ Zero LLM-as-a-judge. Zero PHI. **No overlap in tested drugs or papers** between 
 | Split | File | Cases | Purpose |
 | :--- | :--- |---:|:---|
 | **Held-Out Eval** | `datasets/med_order_eval_v1.jsonl` | **222** | Public leaderboard (disjoint drugs, combos & PMIDs) |
-| **RL Train** | `datasets/med_order_train_v1.jsonl` | **676** | Verifiable RLVR / GRPO training (`verifiers` / `TRL` / `verl`) |
+| **RL Train** | `datasets/med_order_train_v1.jsonl` | **676** | Verifiable RLVR / GRPO training (`TRL` adapter included; `verifiers` coming next) |
 
 ### What `med-order-eval` Tests
 1. **Deceptive-SCr Cockcroft-Gault Renal Traps:** No pre-computed `eGFR`/`CrCl` - elderly, low-weight patients have mildly elevated SCr (`1.2–1.9 mg/dL`) where CrCl falls strictly below FDA cutoffs.
