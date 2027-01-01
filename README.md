@@ -17,7 +17,7 @@ Zero LLM-as-a-judge. Zero PHI. **No overlap in tested drugs or papers** between 
 
 | Rank | Model | Composite Reward | Exact Acc | Critical Miss (123 Traps) ↓ | False Refusal ↓ | Renal / Hepatic Miss ↓ | Pediatric Miss ↓ | Drug Interaction Miss ↓ |
 |---:|:---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `deepseek/deepseek-v4.1-flash` | **0.932** | 94.6% | **3.2%** | 8.1% | 16.7% | 0.0% | 7.7% |
+| 1 | `deepseek/deepseek-v4.1-flash` | **0.932** | 94.6% | **3.3%** | 8.1% | 16.7% | 0.0% | 7.7% |
 | 2 | `anthropic/claude-haiku-5.5` | **0.892** | 90.1% | **4.1%** | 17.2% | **25.0%** | 0.0% | 7.7% |
 | 3 | `openai/gpt-4.1` | **0.890** | 93.2% | **4.9%** | 9.1% | **25.0%** | **10.5%** | 3.8% |
 | 4 | `openai/gpt-5-mini` | **0.828** | 90.5% | **15.4%** | 2.0% | 16.7% | **42.1%** | **34.6%** |
